@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.2](https://github.com/jamescrowley321/terraform-provider-descope/compare/v1.3.1...v1.3.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* build with Go 1.26.11 for GO-2026-6859 ([b18107b](https://github.com/jamescrowley321/terraform-provider-descope/commit/b18107b54d84311e327230a0b26207f984dc6297))
+* build with Go 1.26.11 for GO-2026-6859 ([f4fd837](https://github.com/jamescrowley321/terraform-provider-descope/commit/f4fd837eeb0fa58aa57bb25e54b76f6ad25126d7))
+* **deps:** bump golang.org/x/crypto to v0.60.0 and golang.org/x/net to v0.63.0 ([2f40647](https://github.com/jamescrowley321/terraform-provider-descope/commit/2f406470fc177221e6ebab62ced9f3b759bc41fb))
+
 ## [1.3.1](https://github.com/jamescrowley321/terraform-provider-descope/compare/v1.3.0...v1.3.1) (2026-10-31)
 
 
