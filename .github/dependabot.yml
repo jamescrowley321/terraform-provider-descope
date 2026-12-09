@@ -1,18 +1,30 @@
 version: 2
-# Dependabot runs daily and bundles every routine update into a single grouped
+# Dependabot runs weekly and bundles every routine update into a single grouped
 # PR per ecosystem via `groups:` below. PRs are merged manually after review;
-# auto-merge is intentionally not configured. Security alerts continue to
-# arrive as standalone PRs outside the group.
+# auto-merge is intentionally not configured.
+#
+# Security updates are not grouped (`applies-to: version-updates`): each one
+# still arrives as its own PR as soon as the advisory lands, whatever the
+# schedule says.
+#
+# The schedule was daily until 2026-12. Because PRs here are merged by hand, a
+# daily run kept superseding the open group PR before anyone reviewed it: 21
+# Dependabot PRs were closed unmerged between September and November 2026, and
+# two were consolidated by hand (#227, #243).
+#
+# `prefix` plus `include: scope` yields `build(deps):` / `ci(deps):`. Putting
+# the scope in the prefix as well produced the doubled `ci(deps)(deps):` titles.
 updates:
   - package-ecosystem: gomod
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
+      day: monday
       time: "03:00"
       timezone: UTC
     open-pull-requests-limit: 1
     commit-message:
-      prefix: "build(deps)"
+      prefix: build
       include: scope
     labels:
       - dependencies
@@ -26,12 +38,13 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
+      day: monday
       time: "03:00"
       timezone: UTC
     open-pull-requests-limit: 1
     commit-message:
-      prefix: "ci(deps)"
+      prefix: ci
       include: scope
     labels:
       - dependencies
