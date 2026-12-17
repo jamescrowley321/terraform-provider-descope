@@ -1,6 +1,6 @@
 module github.com/jamescrowley321/terraform-provider-descope
 
-go 1.26.11
+go 1.26.12
 
 require (
 	github.com/descope/go-sdk v1.41.1
@@ -66,7 +66,7 @@ require (
 	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/exp v0.0.0-20260312153236-7ab1446f8b90 // indirect
 	golang.org/x/mod v0.42.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
