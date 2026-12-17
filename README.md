@@ -1,3 +1,31 @@
+> [!WARNING]
+> **Deprecated: this fork is no longer maintained.** Use the official Descope provider,
+> [`descope/descope`](https://registry.terraform.io/providers/descope/descope/latest), instead.
+> Since its v1.0.0 release it covers most of what this fork added. This repository and the
+> `jamescrowley321/descope` registry listing receive no further features or fixes.
+>
+> **Migrating.** Change the provider `source` from `jamescrowley321/descope` to `descope/descope`,
+> but do not expect a drop-in swap: the resource schemas differ.
+>
+> - Upstream requires `project_id` on every project-scoped resource (roles, permissions, lists,
+>   FGA schema, password settings and so on). Most of this fork's resources do not take it.
+> - Some attribute types changed. For example, access-key `custom_claims` is a JSON-encoded
+>   string upstream, where this fork's releases up to v1.1.5 stored a map.
+> - Some resources are renamed or split, for example `descope_outbound_application` is
+>   `descope_outbound_app` and project SSO settings live in `descope_sso_settings`.
+>
+> Because of this, a plain `terraform state replace-provider` can leave state the upstream
+> provider fails to decode. Plan the move carefully: back up state, and prefer re-adopting
+> resources with `import` blocks. Upstream's
+> [upgrade guide](https://registry.terraform.io/providers/descope/descope/latest/docs/guides/upgrading-from-v0.3)
+> and its [`tfexport`](https://github.com/descope/terraform-provider-descope/tree/main/tools/tfexport)
+> tool, which generates configuration and `import` blocks for an existing project, are the
+> place to start.
+>
+> **Tenants have no upstream resource.** `descope_tenant`, tenant SSO (`descope_sso` with
+> `tenant_id`) and tenant-scoped roles (`descope_role` with `tenant_id`) have no equivalent in
+> `descope/descope`; manage tenants through the Descope console, Management API or SDKs.
+
 
 > **Community Fork** — This is an independently maintained fork of [descope/terraform-provider-descope](https://github.com/descope/terraform-provider-descope).
 > It is **not** an official Descope product. For the official provider, see the [upstream repository](https://github.com/descope/terraform-provider-descope).
