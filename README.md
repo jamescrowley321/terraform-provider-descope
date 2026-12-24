@@ -1,3 +1,13 @@
+## This project is retired
+
+I started this fork as a stop-gap: I needed to manage tenants, roles, permissions, access keys
+and more in Terraform while Descope was still writing their own provider. Theirs now covers
+most of what this fork added, so the stop-gap has done its job. My own projects moved to the
+official [`descope/descope`](https://registry.terraform.io/providers/descope/descope/latest)
+provider on 2026-12-24, and this repository is archived.
+
+Thanks to the Descope team for the official provider, and to anyone who used this one.
+
 > [!WARNING]
 > **Deprecated: this fork is no longer maintained.** Use the official Descope provider,
 > [`descope/descope`](https://registry.terraform.io/providers/descope/descope/latest), instead.
