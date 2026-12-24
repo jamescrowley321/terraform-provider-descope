@@ -6,6 +6,8 @@ description: |-
 
 # Descope Provider
 
+!> **Deprecated: this provider is no longer maintained.** `jamescrowley321/descope` is a community fork. Use the official [`descope/descope`](https://registry.terraform.io/providers/descope/descope/latest) provider instead. Migrating is not a drop-in `source` change: upstream requires `project_id` on every project-scoped resource and some attribute types differ (access-key `custom_claims` is a JSON string), so a plain `terraform state replace-provider` can fail to decode existing state. Back up state, re-adopt resources with `import` blocks, and follow upstream's [upgrade guide](https://registry.terraform.io/providers/descope/descope/latest/docs/guides/upgrading-from-v0.3). Tenants (`descope_tenant`, tenant SSO and tenant-scoped roles) have no upstream resource. See the [repository README](https://github.com/jamescrowley321/terraform-provider-descope#readme) for details.
+
 The [Descope](https://www.descope.com) Terraform Provider lets you manage your Descope project configuration as infrastructure-as-code. Configure authentication methods, define roles and permissions, set up third-party connectors, manage flows, and more—all declaratively in Terraform.
 
 Descope is an authentication and user management platform. This provider manages your Descope project configuration as infrastructure — projects, tenants, roles, permissions, SSO, connectors, applications, and access keys. It intentionally does **not** manage end users, which are runtime entities created through authentication flows (use the [Descope Management API](https://docs.descope.com/api/openapi) or [SDKs](https://docs.descope.com) for those).
